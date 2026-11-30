@@ -1,0 +1,12 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Vim / Neovim swap, backup & runtime files
+*.swp
+*.swo
+*~
+*.bak
+.netrwhist
+plugin/packer_compiled.lua
