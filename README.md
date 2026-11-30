@@ -1,4 +1,5 @@
 # Dotfiles
+**English** | [Türkçe](docs/README.tr.md)
 
 Personal dotfiles featuring a modular **Neovim** configuration built with **Lua**, **`lazy.nvim`**, native **LSP (`vim.lsp.config`)**, **`blink.cmp`**, and **`nvim-treesitter`**.
 
