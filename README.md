@@ -1,91 +1,145 @@
-# Dotfiles
-**English** | [Türkçe](docs/README.tr.md)
+<div align="center">
 
-Personal dotfiles featuring a modular **Neovim** configuration built with **Lua**, **`lazy.nvim`**, native **LSP (`vim.lsp.config`)**, **`blink.cmp`**, and **`nvim-treesitter`**.
+# dotfiles
+
+Modular **Neovim** configuration built from scratch with **Lua**, **`lazy.nvim`**, native **LSP**, **`blink.cmp`**, and **`nvim-treesitter`**.
+
+**English** · [Türkçe](docs/README.tr.md)
+
+<p>
+  <img src="https://img.shields.io/badge/Neovim-0.11%2B-57A143?style=flat-square&logo=neovim&logoColor=white" alt="Neovim 0.11+" />
+  <img src="https://img.shields.io/badge/Lua-Config-2C2D72?style=flat-square&logo=lua&logoColor=white" alt="Lua Config" />
+  <img src="https://img.shields.io/badge/lazy.nvim-Plugin_Manager-1E66F5?style=flat-square" alt="lazy.nvim" />
+</p>
+
+</div>
+
+---
+
+## Highlights
+
+- **Pure `lazy.nvim` setup** — no heavy distro wrapper, every plugin lives cleanly in its own file under `lua/plugins/`.
+- **Native Neovim LSP** — configured with `vim.lsp.config` / `vim.lsp.enable`, `mason.nvim`, and `blink.cmp`.
+- **Fast startup** — lazy-loaded tools (`Telescope`, `Harpoon 2`, `Fugitive`) and lazy-loaded alternate colorschemes (`0ms` cost until activated).
+- **Flexible theme switching** — transparent background helper `ColorMyPencils()` with multiple ready-to-try palettes (`oxocarbon`, `rose-pine`, `gruvbox`, `nightfox`, `melange`, `neg`, `cyberpunk`).
+- **Stow-ready structure** — clean `$HOME`-mirrored layout ready for extra tools (`zsh`, `tmux`, etc.).
 
 ## Structure
 
 ```text
 .dotfiles/
+├── docs/
+│   └── README.tr.md            # Turkish guide
 └── nvim/
     └── .config/
         └── nvim/
-            ├── init.lua
-            ├── lazy-lock.json
+            ├── init.lua        # Entry point
+            ├── lazy-lock.json  # Pinned plugin versions
             └── lua/
-                ├── config/      # options, keymaps, autocmds, lazy bootstrap
-                └── plugins/     # modular plugin specs (auto-loaded by lazy.nvim)
+                ├── config/     # Core options, keymaps, autocmds, lazy bootstrap
+                └── plugins/    # Modular plugin specs (auto-loaded)
 ```
 
 ## Requirements
 
-- **Neovim** `0.11.x` *(tested on `0.11.6`; `0.12+` also works — see `treesitter.lua` note)*
+- **Neovim** `0.11.x` *(tested on `0.11.6`; `0.12+` compatible)*
 - **Git** `>= 2.19`
-- **C compiler** (`gcc` or `clang`) for compiling Treesitter parsers
+- **C compiler** (`gcc` or `clang`) for Treesitter parsers
 - **`ripgrep`** for Telescope grep (`<leader>ps`)
 - **`nodejs` & `npm`** *(optional, required if installing `ts_ls` via Mason)*
 - **[Nerd Font](https://www.nerdfonts.com/)** *(optional, for icons)*
 
-> **Ubuntu / Debian quick dependencies:**
-> ```bash
-> sudo apt update && sudo apt install -y git gcc ripgrep nodejs npm
-> ```
+```bash
+# Ubuntu / Debian quick dependencies
+sudo apt update && sudo apt install -y git gcc ripgrep nodejs npm
+```
 
 ## Installation
 
-1. Clone the repository:
+1. **Clone the repository:**
    ```bash
    git clone https://github.com/ancalagonblack/dotfiles.git ~/.dotfiles
    ```
 
-2. Back up any existing Neovim config (and remove old Packer plugins if migrating):
+2. **Back up any existing Neovim config:**
    ```bash
    mv ~/.config/nvim ~/.config/nvim.bak 2>/dev/null || true
    ```
 
-3. Symlink the config into `~/.config/nvim` using **either** method:
+3. **Symlink `~/.dotfiles` to `~/.config/nvim`:**
    ```bash
    mkdir -p ~/.config
 
-   # Option A: Using GNU Stow
+   # Option A: Using GNU Stow (recommended)
    cd ~/.dotfiles && stow nvim
 
-   # Option B: Manual symlink (no extra tools needed)
+   # Option B: Manual symlink
    ln -s ~/.dotfiles/nvim/.config/nvim ~/.config/nvim
    ```
 
-4. Launch Neovim:
+4. **Launch Neovim:**
    ```bash
    nvim
    ```
-   `lazy.nvim` will automatically bootstrap itself and install all plugins. To pin to the exact tested commits in `lazy-lock.json`, run `:Lazy restore`.
 
-## Try Without Overwriting Your Existing Config
+> [!NOTE]
+> On first launch, `lazy.nvim` bootstraps itself and installs all plugins automatically. Run `:Lazy restore` inside Neovim if you want to match the exact pinned commits in `lazy-lock.json`.
 
-```bash
-git clone https://github.com/ancalagonblack/dotfiles.git ~/.dotfiles-test
-mkdir -p ~/.config
-ln -s ~/.dotfiles-test/nvim/.config/nvim ~/.config/nvim-test
-NVIM_APPNAME=nvim-test nvim
-```
+> [!TIP]
+> **Want to test without touching your own config?**
+> ```bash
+> git clone https://github.com/ancalagonblack/dotfiles.git ~/.dotfiles-test
+> mkdir -p ~/.config
+> ln -s ~/.dotfiles-test/nvim/.config/nvim ~/.config/nvim-test
+> NVIM_APPNAME=nvim-test nvim
+> ```
+> *(Windows users can copy or symlink `nvim/.config/nvim` into `%LOCALAPPDATA%\nvim`.)*
 
-*(Windows users can copy or symlink `nvim/.config/nvim` to `%LOCALAPPDATA%\nvim`.)*
+---
 
-## Highlights & Keybindings (`<Space>` as Leader)
+## Stack & Keybindings
 
-| Area | Keybinding | Action |
+<details>
+<summary><strong>Included Plugins & Core Stack</strong></summary>
+
+| Role | Plugin / Feature |
+| :--- | :--- |
+| **Plugin Manager** | `folke/lazy.nvim` (`rocks` disabled for portability) |
+| **LSP & Tooling** | Native `vim.lsp` + `neovim/nvim-lspconfig` + `mason-org/mason.nvim` + `mason-lspconfig.nvim` |
+| **Completion** | `saghen/blink.cmp` + `rafamadriz/friendly-snippets` |
+| **Syntax & AST** | `nvim-treesitter/nvim-treesitter` (`master` branch for Neovim `0.11`) |
+| **Navigation** | `nvim-telescope/telescope.nvim` · `ThePrimeagen/harpoon` (`harpoon2`) |
+| **Git & Undo** | `tpope/vim-fugitive` · Built-in `:Undotree` (`0.12+`) / `mbbill/undotree` (`0.11`) |
+| **Themes** | `oxocarbon` (default), `rose-pine`, `gruvbox`, `nightfox`, `melange`, `neg`, `cyberpunk` |
+
+</details>
+
+<details>
+<summary><strong>Keybindings Reference</strong> (<code>&lt;Space&gt;</code> as Leader)</summary>
+
+| Category | Key | Action |
 | :--- | :--- | :--- |
 | **Files** | `<leader>pv` | Open Netrw explorer (`:Ex`) |
-| **Telescope** | `<leader>pf` / `<C-p>` / `<leader>ps` | Find files / Git files / Grep prompt |
-| **Harpoon 2** | `<leader>a` / `<C-e>` / `<C-h/j/k/l>` | Add file / Toggle menu / Jump 1–4 |
+| **Telescope** | `<leader>pf` / `<C-p>` / `<leader>ps` / `<leader>vh` | Find files / Git files / Grep string / Help tags |
+| **Harpoon 2** | `<leader>a` / `<C-e>` | Add file / Toggle quick menu |
+| **Harpoon 2** | `<C-h>` `<C-j>` `<C-k>` `<C-l>` | Jump to marked files `1`–`4` |
 | **Git** | `<leader>gs` | Open Fugitive (`:Git`) |
-| **Undotree** | `<leader>u` | Toggle Undotree |
-| **LSP** | `gd` / `K` / `<leader>vca` / `<leader>vrn` / `<leader>f` | Definition / Hover / Code Action / Rename / Format |
-| **LSP** | `<leader>vrr` / `<leader>vd` / `<leader>zig` | References / Diagnostics / Restart LSP |
-| **Lazy** | `<leader>l` | Open Lazy plugin manager |
-| **Colorscheme** | `:lua ColorMyPencils("rose-pine")` | Switch theme (`oxocarbon` default, transparent bg) |
+| **Undo** | `<leader>u` | Toggle Undotree |
+| **LSP** | `gd` / `K` / `<leader>vrr` / `<leader>vws` | Definition / Hover / References / Workspace symbols |
+| **LSP** | `<leader>vca` / `<leader>vrn` / `<leader>f` | Code action / Rename / Format buffer |
+| **LSP** | `<leader>vd` / `<leader>zig` / `<C-h>` *(Insert)* | Diagnostics float / Restart LSP / Signature help |
+| **Editing** | `J` / `K` *(Visual)* | Move selected lines down / up |
+| **Editing** | `<C-d>` / `<C-u>` / `n` / `N` | Centered scrolling and search jumps |
+| **Editing** | `<leader>p` / `<leader>y` / `<leader>d` | Void paste / System clipboard yank / Void delete |
+| **Utils** | `<leader>s` / `<leader>x` / `<leader>ee` | Replace word under cursor / `chmod +x` / Go error check |
+| **Config** | `<leader>l` / `<leader>vpp` / `<leader><leader>` | Lazy UI / Plugins directory / Source current file |
+| **Theme** | `:lua ColorMyPencils("rose-pine")` | Switch colorscheme with transparent background |
 
-## Notes
+</details>
 
-- **Neovim `0.11.x` vs `0.12+`:** `lua/plugins/treesitter.lua` uses `branch = "master"` for Neovim `0.11` compatibility. `lua/plugins/editor.lua` and `keymaps.lua` automatically use Neovim `0.12`'s built-in `:Undotree` when available and fall back to `mbbill/undotree` on `0.11`.
-- **Adding more dotfiles later:** Add new top-level folders mirroring `$HOME` (e.g. `.dotfiles/tmux/.tmux.conf`, `.dotfiles/zsh/.zshrc`) and run `stow tmux zsh`.
+---
+
+## Compatibility Notes
+
+- **Neovim `0.11.x` vs `0.12+`:** `lua/plugins/treesitter.lua` uses `branch = "master"` for Neovim `0.11` compatibility (`0.12+` users can switch to `branch = "main"`). Undotree automatically uses Neovim `0.12`'s built-in `:Undotree` when available and falls back to `mbbill/undotree` on `0.11`.
+- **Expanding dotfiles:** Add new `$HOME`-mirrored folders (e.g. `tmux/.tmux.conf`, `zsh/.zshrc`) and run `stow tmux zsh`.
