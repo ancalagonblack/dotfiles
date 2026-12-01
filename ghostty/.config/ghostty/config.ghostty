@@ -1,0 +1,46 @@
+# ------------------------------------------------------------------
+# Theme & Colors (Tomorrow Night Burns + pitch-black for lunaperche)
+# ------------------------------------------------------------------
+theme = Tomorrow Night Burns
+background = 000000
+window-theme = auto
+
+# Remap ANSI green (2 & 10) to muted ash/crimson so shell output has no green
+palette = 2=#c4695d
+palette = 10=#e07a6b
+
+# Uncomment for subtle transparency (note: background-blur only works on macOS/KDE/supported compositors)
+# background-opacity = 0.95
+# background-blur = 20
+
+# ------------------------------------------------------------------
+# Font
+# ------------------------------------------------------------------
+font-family = "JetBrains Mono"
+font-size = 12
+
+# ------------------------------------------------------------------
+# Cursor (matches your Neovim block cursor)
+# ------------------------------------------------------------------
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor
+
+# ------------------------------------------------------------------
+# Window & GNOME / GTK Integration
+# ------------------------------------------------------------------
+# Use " " (one space) to hide the title; "" resets to the running program's title
+title = " "
+window-padding-x = 10
+window-padding-y = 10
+window-padding-balance = true
+gtk-titlebar-hide-when-maximized = true
+confirm-close-surface = false
+resize-overlay = never
+
+# ------------------------------------------------------------------
+# Mouse & Clipboard
+# ------------------------------------------------------------------
+mouse-hide-while-typing = true
+copy-on-select = clipboard
+clipboard-trim-trailing-spaces = true
