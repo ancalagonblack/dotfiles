@@ -21,7 +21,8 @@ Modular **Neovim** and **Ghostty** configuration built with **Lua**, **`lazy.nvi
 
 - **Pure `lazy.nvim` setup** — no heavy distro wrapper, every plugin lives cleanly in its own file under `lua/plugins/`.
 - **Native Neovim LSP** — configured with `vim.lsp.config` / `vim.lsp.enable`, `mason.nvim`, and `blink.cmp`.
-- **Flexible theme switching** — transparent background helper `ColorMyPencils()` with multiple ready-to-try palettes (`oxocarbon`, `rose-pine`, `gruvbox`, `nightfox`, `melange`, `neg`, `cyberpunk`).- **Fast startup** — lazy-loaded tools (`Telescope`, `Harpoon 2`, `Fugitive`) and lazy-loaded alternate colorschemes (`0ms` cost until activated).
+- **Flexible theme switching** — transparent background helper `ColorMyPencils()` with multiple ready-to-try palettes (`oxocarbon`, `rose-pine`, `gruvbox`, `nightfox`, `melange`, `neg`, `cyberpunk`).
+- **Fast startup** — lazy-loaded tools (`Telescope`, `Harpoon 2`, `Fugitive`) and lazy-loaded alternate colorschemes (`0ms` cost until activated).
 - **Stow-ready structure** — clean `$HOME`-mirrored layout ready for extra tools (`zsh`, `tmux`, etc.).
 
 ## Structure

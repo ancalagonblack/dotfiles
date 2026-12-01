@@ -21,7 +21,8 @@
 
 - **Saf `lazy.nvim` kurulumu** — hazır bir Neovim dağıtımı (distro) kullanmadan, tüm eklentiler `lua/plugins/` altında ayrı ve okunaklı dosyalarda tutulur.
 - **Yerleşik Neovim LSP** — `vim.lsp.config` / `vim.lsp.enable`, `mason.nvim` ve `blink.cmp` ile modern LSP ve otomatik tamamlama.
-- **Esnek tema geçişi** — saydam arka plan destekli `ColorMyPencils()` fonksiyonu ile hazır temalar arasında anında geçiş (`oxocarbon`, `rose-pine`, `gruvbox`, `nightfox`, `melange`, `neg`, `cyberpunk`).- **Hızlı açılış** — araçlar (`Telescope`, `Harpoon 2`, `Fugitive`) ve alternatif temalar ihtiyaç duyulana kadar yüklenmez (`0ms` açılış maliyeti).
+- **Esnek tema geçişi** — saydam arka plan destekli `ColorMyPencils()` fonksiyonu ile hazır temalar arasında anında geçiş (`oxocarbon`, `rose-pine`, `gruvbox`, `nightfox`, `melange`, `neg`, `cyberpunk`).
+- **Hızlı açılış** — araçlar (`Telescope`, `Harpoon 2`, `Fugitive`) ve alternatif temalar ihtiyaç duyulana kadar yüklenmez (`0ms` açılış maliyeti).
 - **Stow uyumlu yapı** — ileride `zsh`, `tmux` gibi diğer yapılandırmaları kolayca eklemek için `$HOME` yapısını yansıtan klasör düzeni.
 
 ## Klasör Yapısı
