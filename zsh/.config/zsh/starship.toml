@@ -1,0 +1,94 @@
+"$schema" = "https://starship.rs/config-schema.json"
+add_newline = true
+palette = "endeavour_cyan"
+
+format = """
+[\uE0B6](cyan)\
+$os\
+[\uE0B4](fg:cyan bg:ocean)\
+$directory\
+[\uE0B4](fg:ocean bg:indigo)\
+$git_branch\
+$git_status\
+[\uE0B4](fg:indigo bg:slate)\
+$lua\
+$python\
+$nodejs\
+$rust\
+$golang\
+$cmd_duration\
+[\uE0B4](fg:slate)\
+$line_break\
+$character"""
+
+[palettes.endeavour_cyan]
+cyan = "#38BDF8"
+ocean = "#0284C7"
+indigo = "#4F46E5"
+slate = "#1E293B"
+teal = "#2DD4BF"
+ice = "#E2E8F0"
+dark = "#0F172A"
+coral = "#FB7185"
+
+[os]
+disabled = false
+style = "bg:cyan fg:dark bold"
+format = "[ $symbol]($style)"
+
+[os.symbols]
+EndeavourOS = "\uF322 "
+Arch = "\uF303 "
+Ubuntu = "\uF31B "
+Debian = "\uF306 "
+Linux = "\uF17C "
+Macos = "\uF179 "
+
+[directory]
+style = "bg:ocean fg:ice bold"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = "\uE0A0"
+style = "bg:indigo fg:ice bold"
+format = "[ $symbol $branch ]($style)"
+
+[git_status]
+style = "bg:indigo fg:teal bold"
+format = "[$all_status$ahead_behind ]($style)"
+
+[lua]
+symbol = "lua "
+style = "bg:slate fg:cyan"
+format = "[ $symbol($version) ]($style)"
+
+[python]
+symbol = "py "
+style = "bg:slate fg:cyan"
+format = "[ $symbol($version) ]($style)"
+
+[nodejs]
+symbol = "node "
+style = "bg:slate fg:cyan"
+format = "[ $symbol($version) ]($style)"
+
+[rust]
+symbol = "rs "
+style = "bg:slate fg:cyan"
+format = "[ $symbol($version) ]($style)"
+
+[golang]
+symbol = "go "
+style = "bg:slate fg:cyan"
+format = "[ $symbol($version) ]($style)"
+
+[cmd_duration]
+min_time = 2000
+style = "bg:slate fg:teal"
+format = "[ ⏱ $duration ]($style)"
+
+[character]
+success_symbol = "[\u276F](bold cyan)"
+error_symbol = "[\u276F](bold coral)"
