@@ -10,3 +10,6 @@ desktop.ini
 *.bak
 .netrwhist
 plugin/packer_compiled.lua
+
+# Tmux log files
+*.log
