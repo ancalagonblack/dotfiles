@@ -2,7 +2,7 @@
 
 # dotfiles
 
-**Lua**, **`lazy.nvim`**, yerleşik **LSP**, **`blink.cmp`** ve **`nvim-treesitter`** ile sıfırdan hazırlanmış modüler **Neovim** ve **Ghostty** yapılandırması.
+**Lua**, **`lazy.nvim`**, yerleşik **LSP**, **`blink.cmp`** ve **`nvim-treesitter`** ile sıfırdan hazırlanmış modüler dotfiles yapılandırması.
 
 [English](../README.md) · **Türkçe**
 
