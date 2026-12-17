@@ -2,16 +2,16 @@
 
 # dotfiles
 
-Modular **Neovim** and **Ghostty** configuration built with **Lua**, **`lazy.nvim`**, native **LSP**, **`blink.cmp`**, and **`nvim-treesitter`**.
+Modular dotfiles configuration built with **Lua**, **`lazy.nvim`**, native **LSP**, **`blink.cmp`**, and **`nvim-treesitter`**.
 
 **English** · [Türkçe](docs/README.tr.md)
 
-<p>
-  <img src="https://img.shields.io/badge/Neovim-0.11%2B-57A143?style=flat-square&logo=neovim&logoColor=white" alt="Neovim 0.11+" />
-  <img src="https://img.shields.io/badge/Ghostty-1.2.3%2B-B14242?style=flat-square" alt="Ghostty 1.2.3+" />
-  <img src="https://img.shields.io/badge/Lua-Config-2C2D72?style=flat-square&logo=lua&logoColor=white" alt="Lua Config" />
-  <img src="https://img.shields.io/badge/lazy.nvim-Plugin_Manager-1E66F5?style=flat-square" alt="lazy.nvim" />
-</p>
+[![Neovim 0.11+](https://img.shields.io/badge/Neovim-0.11%2B-57A143?style=flat-square&logo=neovim&logoColor=white)](https://neovim.io/)
+[![Ghostty 1.2.3+](https://img.shields.io/badge/Ghostty-1.2.3%2B-B14242?style=flat-square)](https://ghostty.org/)
+[![Foot 1.25+](https://img.shields.io/badge/Foot-1.25%2B-5E81AC?style=flat-square)](https://codeberg.org/dnkl/foot)
+[![Lua Config](https://img.shields.io/badge/Lua-Config-2C2D72?style=flat-square&logo=lua&logoColor=white)](https://www.lua.org/)
+[![lazy.nvim](https://img.shields.io/badge/lazy.nvim-Plugin_Manager-1E66F5?style=flat-square)](https://github.com/folke/lazy.nvim)
+[![GNU Stow](https://img.shields.io/badge/GNU_Stow-Symlinks-4C566A?style=flat-square&logo=gnu&logoColor=white)](https://www.gnu.org/software/stow/)
 
 </div>
 
@@ -21,7 +21,7 @@ Modular **Neovim** and **Ghostty** configuration built with **Lua**, **`lazy.nvi
 
 - **Pure `lazy.nvim` setup** — no heavy distro wrapper, every plugin lives cleanly in its own file under `lua/plugins/`.
 - **Native Neovim LSP** — configured with `vim.lsp.config` / `vim.lsp.enable`, `mason.nvim`, and `blink.cmp`.
-- **Flexible theme switching** — transparent background helper `ColorMyPencils()` with multiple ready-to-try palettes (`oxocarbon`, `rose-pine`, `gruvbox`, `nightfox`, `melange`, `neg`, `cyberpunk`).
+- **Flexible theme switching** — transparent background helper `ColorMyPencils()` with multiple ready-to-try palletes.
 - **Fast startup** — lazy-loaded tools (`Telescope`, `Harpoon 2`, `Fugitive`) and lazy-loaded alternate colorschemes (`0ms` cost until activated).
 - **Stow-ready structure** — clean `$HOME`-mirrored layout ready for extra tools (`zsh`, `tmux`, etc.).
 
@@ -30,25 +30,30 @@ Modular **Neovim** and **Ghostty** configuration built with **Lua**, **`lazy.nvi
 ```text
 .dotfiles/
 ├── docs/
-│   └── README.tr.md                   # Turkish guide
+│   └── README.tr.md             # Turkish guide
+├── foot/
+│   └── .config/
+│       └── foot/
+│           └── foot.ini         # Foot Wayland terminal config
 ├── ghostty/
 │   └── .config/
 │       └── ghostty/
-│           └── config.ghostty         # Ghostty config
+│           └── config.ghostty   # Ghostty config
 └── nvim/
     └── .config/
         └── nvim/
-            ├── init.lua               # Entry point
-            ├── lazy-lock.json         # Pinned plugin versions
+            ├── init.lua         # Entry point
+            ├── lazy-lock.json   # Pinned plugin versions
             └── lua/
-                ├── config/            # Core options, keymaps, autocmds, lazy bootstrap
-                └── plugins/           # Modular plugin specs (auto-loaded)
+                ├── config/      # Core options, keymaps, autocmds, lazy bootstrap
+                └── plugins/     # Modular plugin specs (auto-loaded)
 ```
 
 ## Requirements
 
 - **Neovim** `0.11.x` *(tested on `0.11.6`; `0.12+` compatible)*
 - **Ghostty** `>= 1.2.3` *(optional, if using the `ghostty` package; tested on `1.3.0-dev`)*
+- **Foot** `>= 1.25.0` *(optional, Wayland Terminal if using `foot` package)*
 - **Git** `>= 2.19`
 - **C compiler** (`gcc` or `clang`) for Treesitter parsers
 - **`ripgrep`** for Telescope grep (`<leader>ps`)
@@ -71,6 +76,7 @@ sudo apt update && sudo apt install -y git gcc ripgrep nodejs npm
    ```bash
    mv ~/.config/nvim ~/.config/nvim.bak 2>/dev/null || true
    mv ~/.config/ghostty ~/.config/ghostty.bak 2>/dev/null || true
+   mv ~/.config/foot ~/.config/foot.bak 2>/dev/null || true
    ```
 
 3. **Symlink `~/.dotfiles` into `~/.config`:**
@@ -78,16 +84,22 @@ sudo apt update && sudo apt install -y git gcc ripgrep nodejs npm
    mkdir -p ~/.config
 
    # Option A: Using GNU Stow (recommended)
-   cd ~/.dotfiles && stow nvim ghostty
+   cd ~/.dotfiles && stow nvim ghostty foot
 
    # Option B: Manual symlinks
    ln -s ~/.dotfiles/nvim/.config/nvim ~/.config/nvim
    ln -s ~/.dotfiles/ghostty/.config/ghostty ~/.config/ghostty
+   ln -s ~/.dotfiles/foot/.config/foot ~/.config/foot
    ```
 
 4. **Launch Neovim (and reload Ghostty with `Ctrl + Shift + ,`):**
    ```bash
    nvim
+   ```
+
+   **Optionally, check Foot config:**
+   ```bash
+   foot --check-config
    ```
 
 > [!NOTE]
@@ -112,7 +124,8 @@ sudo apt update && sudo apt install -y git gcc ripgrep nodejs npm
 
 | Role | Plugin / Feature |
 | :--- | :--- |
-| **Terminal** | `Ghostty` (`config.ghostty`, JetBrains Mono `12`, block cursor, Ashen-tuned ANSI palette) |
+| **Terminal (Ghostty)** | `Ghostty` (`config.ghostty`, GPU accelerated terminal) |
+| **Terminal (Foot)** | `Foot` (`foot.ini`, lightweight Wayland terminal) |
 | **Plugin Manager** | `folke/lazy.nvim` (`rocks` disabled for portability) |
 | **LSP & Tooling** | Native `vim.lsp` + `neovim/nvim-lspconfig` + `mason-org/mason.nvim` + `mason-lspconfig.nvim` |
 | **Completion** | `saghen/blink.cmp` + `rafamadriz/friendly-snippets` |

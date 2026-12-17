@@ -6,12 +6,12 @@
 
 [English](../README.md) · **Türkçe**
 
-<p>
-  <img src="https://img.shields.io/badge/Neovim-0.11%2B-57A143?style=flat-square&logo=neovim&logoColor=white" alt="Neovim 0.11+" />
-  <img src="https://img.shields.io/badge/Ghostty-1.2.3%2B-B14242?style=flat-square" alt="Ghostty 1.2.3+" />
-  <img src="https://img.shields.io/badge/Lua-Config-2C2D72?style=flat-square&logo=lua&logoColor=white" alt="Lua Config" />
-  <img src="https://img.shields.io/badge/lazy.nvim-Plugin_Manager-1E66F5?style=flat-square" alt="lazy.nvim" />
-</p>
+[![Neovim 0.11+](https://img.shields.io/badge/Neovim-0.11%2B-57A143?style=flat-square&logo=neovim&logoColor=white)](https://neovim.io/)
+[![Ghostty 1.2.3+](https://img.shields.io/badge/Ghostty-1.2.3%2B-B14242?style=flat-square)](https://ghostty.org/)
+[![Foot 1.25+](https://img.shields.io/badge/Foot-1.25%2B-5E81AC?style=flat-square)](https://codeberg.org/dnkl/foot)
+[![Lua Config](https://img.shields.io/badge/Lua-Config-2C2D72?style=flat-square&logo=lua&logoColor=white)](https://www.lua.org/)
+[![lazy.nvim](https://img.shields.io/badge/lazy.nvim-Plugin_Manager-1E66F5?style=flat-square)](https://github.com/folke/lazy.nvim)
+[![GNU Stow](https://img.shields.io/badge/GNU_Stow-Symlinks-4C566A?style=flat-square&logo=gnu&logoColor=white)](https://www.gnu.org/software/stow/)
 
 </div>
 
@@ -21,34 +21,39 @@
 
 - **Saf `lazy.nvim` kurulumu** — hazır bir Neovim dağıtımı (distro) kullanmadan, tüm eklentiler `lua/plugins/` altında ayrı ve okunaklı dosyalarda tutulur.
 - **Yerleşik Neovim LSP** — `vim.lsp.config` / `vim.lsp.enable`, `mason.nvim` ve `blink.cmp` ile modern LSP ve otomatik tamamlama.
-- **Esnek tema geçişi** — saydam arka plan destekli `ColorMyPencils()` fonksiyonu ile hazır temalar arasında anında geçiş (`oxocarbon`, `rose-pine`, `gruvbox`, `nightfox`, `melange`, `neg`, `cyberpunk`).
+- **Esnek tema geçişi** — saydam arka plan destekli `ColorMyPencils()` fonksiyonu ile hazır temalar arasında anında geçiş.
 - **Hızlı açılış** — araçlar (`Telescope`, `Harpoon 2`, `Fugitive`) ve alternatif temalar ihtiyaç duyulana kadar yüklenmez (`0ms` açılış maliyeti).
 - **Stow uyumlu yapı** — ileride `zsh`, `tmux` gibi diğer yapılandırmaları kolayca eklemek için `$HOME` yapısını yansıtan klasör düzeni.
 
-## Klasör Yapısı
+## Dizin Yapısı
 
 ```text
 .dotfiles/
 ├── docs/
-│   └── README.tr.md                   # Türkçe rehber
+│   └── README.tr.md             # Türkçe kılavuz
+├── foot/
+│   └── .config/
+│       └── foot/
+│           └── foot.ini         # Foot Wayland terminal yapılandırması
 ├── ghostty/
 │   └── .config/
 │       └── ghostty/
-│           └── config.ghostty         # Ghostty ayarları
+│           └── config.ghostty   # Ghostty yapılandırması
 └── nvim/
     └── .config/
         └── nvim/
-            ├── init.lua               # Giriş noktası
-            ├── lazy-lock.json         # Sabitlenmiş eklenti sürümleri
+            ├── init.lua         # Giriş noktası
+            ├── lazy-lock.json   # Sabitlenmiş eklenti sürümleri
             └── lua/
-                ├── config/            # Temel ayarlar, kısayollar, autocmd'ler, lazy kurulumu
-                └── plugins/           # Modüler eklenti dosyaları (otomatik yüklenir)
+                ├── config/      # Temel ayarlar, kısayollar, autocmd ve lazy başlatıcı
+                └── plugins/     # Modüler eklenti dosyaları (otomatik yüklenir)
 ```
 
 ## Gereksinimler
 
 - **Neovim** `0.11.x` *(`0.11.6` üzerinde test edildi; `0.12+` ile de uyumludur)*
 - **Ghostty** `>= 1.2.3` *(isteğe bağlı, sadece `ghostty` paketini kullanacaksanız; `1.3.0-dev` üzerinde test edildi)*
+- **Foot** `>= 1.25.0` *(isteğe bağlı, `foot` paketi kullanılıyorsa.)*
 - **Git** `>= 2.19`
 - **C derleyicisi** (`gcc` veya `clang`) — Treesitter ayrıştırıcılarını derlemek için
 - **`ripgrep`** — Telescope metin araması (`<leader>ps`) için
@@ -71,6 +76,7 @@ sudo apt update && sudo apt install -y git gcc ripgrep nodejs npm
    ```bash
    mv ~/.config/nvim ~/.config/nvim.bak 2>/dev/null || true
    mv ~/.config/ghostty ~/.config/ghostty.bak 2>/dev/null || true
+   mv ~/.config/foot ~/.config/foot.bak 2>/dev/null || true
    ```
    *(Daha önce `packer.nvim` kullandıysanız çakışmaları önlemek için `rm -rf ~/.local/share/nvim/site/pack/packer ~/.cache/nvim` komutunu çalıştırın.)*
 
@@ -79,17 +85,23 @@ sudo apt update && sudo apt install -y git gcc ripgrep nodejs npm
    mkdir -p ~/.config
 
    # Seçenek A: GNU Stow ile (önerilen)
-   cd ~/.dotfiles && stow nvim ghostty
+   cd ~/.dotfiles && stow nvim ghostty foot
 
    # Seçenek B: Manuel sembolik bağlantılar
    ln -s ~/.dotfiles/nvim/.config/nvim ~/.config/nvim
    ln -s ~/.dotfiles/ghostty/.config/ghostty ~/.config/ghostty
+   ln -s ~/.dotfiles/foot/.config/foot ~/.config/foot
    ```
 
 4. **Neovim'i başlatın (Ghostty'de ayarları anında yenilemek için `Ctrl + Shift + ,`):**
-   ```bash
+```bash
    nvim
    ```
+
+** İsteğe bağlı, Foot yapılandırmasını doğrular:**
+```bash
+  foot --check-config
+```
 
 > [!NOTE]
 > İlk açılışta `lazy.nvim` kendini otomatik olarak kurar ve tüm eklentileri indirir. `lazy-lock.json` içindeki test edilmiş tam eklenti sürümlerine geçmek için Neovim içinde `:Lazy restore` çalıştırabilirsiniz.
@@ -113,7 +125,8 @@ sudo apt update && sudo apt install -y git gcc ripgrep nodejs npm
 
 | Görev | Eklenti / Özellik |
 | :--- | :--- |
-| **Terminal** | `Ghostty` (`config.ghostty`, JetBrains Mono `12`, blok imleç, Ashen uyumlu ANSI paleti) |
+| **Terminal (Ghostty)** | `Ghostty` (`config.ghostty`, GPU hızlandırılmalı terminal|
+| **Terminal (Foot)** | `Foot` (`foot.ini`, hafif Wayland Terminali|
 | **Eklenti Yöneticisi** | `folke/lazy.nvim` (taşınabilirlik için `rocks` devre dışı) |
 | **LSP ve Araçlar** | Yerleşik `vim.lsp` + `neovim/nvim-lspconfig` + `mason-org/mason.nvim` + `mason-lspconfig.nvim` |
 | **Otomatik Tamamlama** | `saghen/blink.cmp` + `rafamadriz/friendly-snippets` |
