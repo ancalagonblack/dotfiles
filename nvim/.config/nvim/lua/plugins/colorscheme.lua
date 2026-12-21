@@ -1,11 +1,11 @@
 -- Pick your active theme:
-local active_theme = "ashen"
+local active_theme = "nordic"
 
 function ColorMyPencils(color)
   color = color or active_theme
   vim.cmd.colorscheme(color)
 
-  -- Blend Neovim and floating windows seamlessly into Ghostty's background
+  -- Blend Neovim and floating windows seamlessly into your terminal background
   vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
   vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
 end
@@ -36,13 +36,40 @@ if builtins[active_theme] then
   ColorMyPencils(active_theme)
 end
 
+local nightfox_themes = {
+  carbonfox = true,
+  nightfox = true,
+  nordfox = true,
+}
+
 return {
   -- ------------------------------------------------------------------
-  -- Blue-Heavy (Zero-Green)
+  -- Blue-Heavy (Zero-Green / Cold)
   -- ------------------------------------------------------------------
   {
+    "AlexvZyl/nordic.nvim",
+    lazy = (active_theme ~= "nordic"),
+    priority = 1000,
+    config = function()
+      require("nordic").setup({
+        transparent = {
+          bg = true,
+          float = true,
+        },
+        -- Optional: uncomment for zero-green strings (frost blue instead of sage green)
+        -- on_highlight = function(highlights, palette)
+        --   highlights.String = { fg = palette.blue1 }
+        --   highlights["@string"] = { fg = palette.blue1 }
+        -- end,
+      })
+      if active_theme == "nordic" then
+        ColorMyPencils("nordic")
+      end
+    end,
+  },
+  {
     "EdenEast/nightfox.nvim",
-    lazy = (active_theme ~= "carbonfox" and active_theme ~= "nightfox"),
+    lazy = not nightfox_themes[active_theme],
     priority = 1000,
     config = function()
       require("nightfox").setup({
@@ -52,9 +79,15 @@ return {
             -- Replace green tokens (like strings) with electric blue
             green = "#78a9ff",
           },
+          nightfox = {
+            green = "#719cd6",
+          },
+          nordfox = {
+            green = "#81a1c1",
+          },
         },
       })
-      if active_theme == "carbonfox" or active_theme == "nightfox" then
+      if nightfox_themes[active_theme] then
         ColorMyPencils(active_theme)
       end
     end,
